@@ -1,0 +1,22 @@
+workflows:
+  zaynmsnr-android:
+    name: ZAYNMSNR Node Editor - Android APK
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      java: 17
+    scripts:
+      - name: Check project files
+        script: |
+          ls -la
+          test -f settings.gradle
+          test -f app/src/main/assets/index.html
+      - name: Build debug APK
+        script: |
+          gradle --version
+          gradle assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
+    publishing:
+      email:
+        recipients: []
